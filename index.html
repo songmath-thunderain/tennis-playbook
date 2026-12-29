@@ -328,12 +328,12 @@ const DRILLS = [
 { id:'serve-read', name:'Serve and Read the Return', theme:'Serve +1', src:'coach',
   summary:'Serve, then let the return decide the third ball: backhand cross if it comes to the backhand, the forehand angle if it comes to the forehand.',
   variants:[
-    {label:'Return to backhand', shots:[
+    {label:'If return to backhand', shots:[
       serveT,
       s('O','Return to backhand',[-0.6,24.3],[-2.6,3.6],3,[0.9,1.3],'topspin',{who:OPP}),
       s('C','Backhand cross, deep',[-2.9,0.3],[3.0,21.6],4,[1.1,1.5],'topspin',{cue:'Go to his backhand, crosscourt and deep. High percentage; be ready for a short reply.'})
     ]},
-    {label:'Return to forehand', shots:[
+    {label:'If return to forehand', shots:[
       serveT,
       s('O','Return to forehand',[-0.6,24.3],[2.4,4.2],2,[1.0,1.4],'topspin',{who:OPP}),
       s('C','Forehand angle',[2.6,3.6],[-3.9,15.8],3,[0.6,0.9],'heavy',{move:[0.4,4.5],cue:'A short return is the signal to step in. Use the angle to pull him off the court.'}),
@@ -754,7 +754,7 @@ function renderDrill(){
   $('dEyebrow').textContent=`${d.theme} · ${d.src==='coach'?"Coach's list":'Added drill'}`;
   $('dName').textContent=d.name; $('dSummary').textContent=d.summary;
   const v=$('variants'); v.hidden=d.variants.length<2;
-  v.innerHTML=d.variants.length>1?d.variants.map((x,i)=>`<button class="tbtn" data-v="${i}" aria-pressed="${i===vIdx}">If ${x.label.toLowerCase()}</button>`).join(''):'';
+  v.innerHTML=d.variants.length>1?d.variants.map((x,i)=>`<button class="tbtn" data-v="${i}" aria-pressed="${i===vIdx}">${x.label}</button>`).join(''):'';
   const da=$('dActions');
   da.innerHTML=d.src!=='added'?'':(pendingRm===d.id+'@head'
     ?`<span class="cf-t">Remove from Added?</span> <button class="cbtn danger" data-hrmyes="${d.id}">Remove</button> <button class="cbtn" data-hrmno>Keep</button>`
@@ -832,7 +832,8 @@ const TIPS = [
       'Focus on driving the ball down (hit through).',
       'After an inside-in, don\'t come to the net: the opponent\'s forehand is usually better. Wait for the next chance to attack.']},
     {h:'When to use it', items:[
-      'Slow short ball where you can choose forehand or backhand: take the forehand and play inside-out.']}
+      'Slow short ball where you can choose forehand or backhand: take the forehand and play inside-out.',
+      {t:'Not right after a defensive running backhand. Hit a backhand crosscourt first, then look for the inside-out.',d:'12/29/26'}]}
   ],
   fix:[], drill:'Forehands from the backhand corner, backhands from the forehand corner.'
 },
@@ -850,7 +851,8 @@ const TIPS = [
       'Put the arm down and swing up.']},
     {h:'Running backhand', items:[
       'Rotate the hip so that after the shot the body faces crosscourt.',
-      'Swing the leg around so the ball goes forward.']},
+      'Swing the leg around so the ball goes forward.',
+      {t:'After a defensive running backhand, don\'t go straight for the inside-out attack: the shot quality may not be good enough and you can get attacked. Hit a backhand crosscourt first to get to a better position.',d:'12/29/26'}]},
     {h:'Any rushed shot', items:[
       'Wider stance, legs go first, elbow and takeback stay low. No big swing.']}
   ],
@@ -863,6 +865,7 @@ const TIPS = [
       'Use a good crosscourt to set up the point.',
       'On defense, find a good crosscourt.',
       'Backhand crosscourt is usually the defensive shot. Against a forehand down the line, run half a step less and drive the backhand crosscourt.',
+      {t:'After a defensive running backhand, use a backhand crosscourt to get back to a better position before attacking with the inside-out.',d:'12/29/26'},
       'Running backhand: rotate the hip so the body faces crosscourt after the shot.']},
     {h:'Cutting the angle', items:[
       'Fast brush, hand action, rotate the hip.',
@@ -917,7 +920,9 @@ const TIPS = [
     {h:'Slice serve', items:[
       {t:'Toss more to the right.',d:'12/28/26'},
       {t:'The wrist curves from right to left through the ball.',d:'12/28/26'},
-      {t:'Don\'t go down too fast.',d:'12/28/26'}]},
+      {t:'Don\'t go down too fast.',d:'12/28/26'},
+      {t:'As a first serve: toss a bit in front and add power.',d:'12/29/26'},
+      {t:'As a second serve: toss a bit more to the back and add spin.',d:'12/29/26'}]},
     {h:'Second serve', items:[
       'Toss a little higher and focus on net clearance.',
       'Same racquet speed, just more spin.',
@@ -1044,6 +1049,9 @@ const TIPS = [
 { id:'slice', group:'Net & Touch', name:'Slice',
   focus:['Start tilted, next to your head','Go down and push forward','Finish straight in front, wrist still'],
   sections:[
+    {h:'When to use it', items:[
+      {t:'Use the slice when the incoming ball is short and low.',d:'12/29/26'},
+      {t:'Get into it. It is not a defensive shot. Lock the feet before you hit it.',d:'12/29/26'}]},
     {h:'Backhand slice', items:[
       {t:'The opposite of the regular swing: start with the racquet tilted and next to your head. Make sure you can see the frame on the other side.',d:'12/28/26'},
       {t:'No rotation. Stay sideways.',d:'12/28/26'},
@@ -1423,6 +1431,31 @@ $('dPlans').addEventListener('click',e=>{const b=e.target.closest('[data-goplan]
 /* ---------- Drills added Oct 27 ---------- */
 // Coach's list: forehand rhythm change (insert after the other coach drills)
 DRILLS.splice(DRILLS.findIndex(d=>d.src==='added'),0,
+{ id:'create-space-dtl', name:'Create Space: Run, Then Step In', theme:'Rally construction', src:'coach',
+  summary:'Running forehand, then move around the next ball to make space, step in and attack down the line. Variant: recover to the baseline and finish with an inside-out forehand.',
+  variants:[
+    {label:'Base drill', shots:[
+      s('O','Wide feed to forehand',[0,22.5],[4.4,2.2],3,[1.0,1.4],'topspin',{who:FEED}),
+      s('C','Running forehand, crosscourt',[4.7,0.4],[-3.0,21.6],3,[1.6,2.2],'heavy',{start:[0,-0.6],cue:'On the run: high and heavy crosscourt to buy time.'}),
+      s('O','Short ball into the body',[-3.0,22.6],[1.4,5.2],2,[0.8,1.2],'topspin',{who:FEED}),
+      s('C','Step in, forehand down the line',[2.2,4.6],[3.2,20.6],5,[0.5,0.9],'topspin',{cue:'Move around the ball to create space first, then step in and attack down the line. No space means the racquet face opens.'})
+    ]},
+    {label:'With inside-out finish', shots:[
+      s('O','Wide feed to forehand',[0,22.5],[4.4,2.2],3,[1.0,1.4],'topspin',{who:FEED}),
+      s('C','Running forehand, crosscourt',[4.7,0.4],[-3.0,21.6],3,[1.6,2.2],'heavy',{start:[0,-0.6],cue:'On the run: high and heavy crosscourt to buy time.'}),
+      s('O','Short ball into the body',[-3.0,22.6],[1.4,5.2],2,[0.8,1.2],'topspin',{who:FEED}),
+      s('C','Step in, forehand down the line',[2.2,4.6],[3.2,20.6],5,[0.5,0.9],'topspin',{cue:'Move around the ball to create space, step in and attack down the line.'}),
+      s('O','Deep ball to backhand side',[3.4,22.4],[-1.8,2.0],3,[1.0,1.4],'topspin',{who:FEED}),
+      s('C','Inside-out forehand',[-2.2,0.0],[3.2,21.2],4,[1.0,1.4],'topspin',{cue:'Recover to the baseline first, then get around the ball and hit the inside-out.'})
+    ]}
+  ],
+  goal:'Make space on every forehand, even right after running.',
+  setup:'Coach feeds from the far baseline: wide to the forehand, then a short ball into the body. For the variant, a third ball deep to the backhand side.',
+  format:'5 sets of 6 runs of the base drill, then 3 sets of the variant.',
+  success:'The down-the-line attack lands deep and inside the line on 7 of 10, hit from a balanced, stepped-in position.',
+  prog:['Coach varies where the short ball lands','Play live after the down-the-line','Mix forehand and backhand sides'],
+  why:'The coach keeps coming back to space: with no space the racquet face opens and the ball flies. This drill makes him create space under movement.'
+},
 { id:'fh-rhythm-change', name:'Forehand Rhythm Change', theme:'Rhythm', src:'coach',
   summary:'Two normal forehand crosscourt rally balls at about 80% racquet speed, then one high, heavy topspin forehand crosscourt. Back to normal and repeat.',
   variants:[{label:'Loop', shots:[
